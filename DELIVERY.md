@@ -9,17 +9,17 @@
 | 布局与布线 | [主 PCB](hardware/ailink-hv2.kicad_pcb) · [布局示意](docs/design/layout-options.svg) |
 | 固件与引脚交接 | [HPM5301IEG1 逐脚分配表](docs/design/hpm5301-pinout.md)（配套固件另开 `ailinkv2` 仓库） |
 
-**当前状态：全部 6 项数字门禁通过（`digital_checks_passed: true`），已生成首样制造包 `outputs/ailink-hv2-fab.zip`；实物首样测试尚未执行（`production_qualified: false`），首样实测闭环后方可评估量产放行。**
+**当前状态：全部 6 项数字门禁通过（`digital_checks_passed: true`），仅导出评审资料，未生成本版制造包；实物首样测试尚未执行（`production_qualified: false`），首样实测闭环后方可评估量产放行。**
 
-**J2 供电**只允许目标取一路。R36 / R37 统一为 127 kΩ（C138061），两路典型限流均为 300 mA。持续输出能力待首样按[单路供电预算](product.md#j2-单路供电预算)验证，3.3 V 支路在高压、高温下须降额。
+**J2 供电**只允许目标取一路。两路 SGM2593D 随板上电，5 V 约 300 mA、3.3 V 约 150 mA。持续输出能力待首样按[单路供电预算](product.md#j2-单路供电预算)验证，3.3 V 支路在高压、高温下须降额。
 
 ## 数字门禁汇总
 
 本次导出匹配当前源文件 SHA-256（完整哈希清单见 `outputs/reports/verification.json`）：
 
-- `hardware/ailink-hv2.kicad_pcb`：`e09f0b86d8c8517f0b372f6cc7fa85ae0a534d26ca837e2cee05477ccc79aff0`
-- `hardware/ailink-hv2.kicad_sch`：`88b3760743b508015b55e74d0148ace42562958d4f4048827f12fca5026bf9be`
-- `hardware/ailink-hv2-architecture.kicad_sch`：`d45501e0304624bf0fecf7c8d89465be57b950ce7b3e5f31fdc1e7b14ccccafc`
+- `hardware/ailink-hv2.kicad_pcb`：`c3e3f018e999c9469c74039ae31792c3bd63c94bd7508013c47125a54c75172a`
+- `hardware/ailink-hv2.kicad_sch`：`00d10dd4f83fb3ac3ca249685b650bd6b4917461fc80396501708df367112b2a`
+- `hardware/ailink-hv2-architecture.kicad_sch`：`2a18dc92cdbcc22eda8ab0d614f957df6436eb98f3fde93b4838af7bb45a57bd`
 - `hardware/ailink-hv2.kicad_pro`：`6a8b5bc3368ef29dfc1ae9571d780ed57f4386c0f43a9e2f999da5d5a3c46108`
 
 | 门禁 | 报告文件（`outputs/reports/`） | 结果与关键指标 |
@@ -29,7 +29,7 @@
 | 重填铜 PCB DRC | `drc-report.json` | **PASS** — `0 violations, 0 unconnected_items, 0 schematic_parity` |
 | USB HS 几何 | `si-report.txt` | **PASS** — `D1` 正面内联、`F.Cu` 零换层；`HS/A` 7.867 / 6.222 mm（偏斜 1.645 mm ≤ 2.0）；`HS/B` 5.343 / 5.310 mm（偏斜 0.033 mm ≤ 2.0） |
 | 产品规则检查 | `product-check.txt` | **PASS** — `109 / 109` 通过；32 × 18 mm 四层板、105 颗 0.50/0.30 mm 双面盖油过孔、`L2` 零信号线且 USB 下地完整、`U1` EP 2×2 非 VIPPO + 背面避空、24 MHz 晶振正面零过孔、4/8/16 mil 线宽、电源与地焊盘入口、分支变宽及 IN/OUT/EN 检查通过 |
-| 装配与锁定料检查 | `assembly-check.txt` | **PASS** — 70 BOM 位号、69 SMT 贴片坐标（正面 21 / 背面 48，`J2` 二次夹板焊）、锁定 MPN 与 R36/R37 阻值、立创编号跨文件核验、DNP 无锡膏、`U1` EP 9 窗正面锡膏 |
+| 装配与锁定料检查 | `assembly-check.txt` | **PASS** — 70 BOM 位号、69 SMT 贴片坐标（正面 21 / 背面 48，`J2` 二次夹板焊）、锁定 MPN 与 R36/R37 阻值、立创编号跨文件核验、DNP 无锡膏、`U1` EP 9 窗正面锡膏、`U4/U5` EP 各 2 窗背面锡膏 |
 
 > 说明：`outputs/` 为生成目录不入 Git；运行下方命令可本地复现全部报告、PDF、BOM/POS 与制造包。紧凑布局与布线见 [设计基线 §2.8](docs/design/hv2-design-baseline.md#28-紧凑布局与布线)。
 

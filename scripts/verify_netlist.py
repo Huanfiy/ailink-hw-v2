@@ -17,6 +17,7 @@ from product_config import (
     LDO_CAP_MPN,
     LDO_MPN,
     LIM_SW_MPN,
+    LIM_OUT_MPN,
     LIMIT_RESISTORS,
     LIMIT_TYP_MA,
     MCU_MPN,
@@ -131,7 +132,7 @@ def main():
     expect(nets, pad2net, "GND", "J1-A1", "J1-A12", "J1-B1", "J1-B12",
            "R1-2", "R2-2", "R3-2", "C13-2", "D1-2", "D7-2")
 
-    # ---- 3.3V LDO (U3) & Dual SGM2553D Current Limiters (U4 5V, U5 3.3V) ----
+    # ---- 3.3V LDO (U3) & Dual SGM2593D Current Limiters (U4 5V, U5 3.3V) ----
     expect(nets, pad2net, "+3V3", "U3-1", "C2-1", "U5-6", "U5-4", "C17-1")
     expect(nets, pad2net, "GND", "U3-3", "U3-0", "C1-2", "C2-2",
            "U4-5", "U4-7", "C15-2", "C16-2", "R36-2",
@@ -168,13 +169,15 @@ def main():
         ("U3", LDO_MPN, LDO_MPN, "LDO"),
         ("U4", LIM_SW_MPN, LIM_SW_MPN, "LIM_SW"),
         ("U5", LIM_SW_MPN, LIM_SW_MPN, "LIM_SW"),
-        *((r, mpn, f"{kohm}k", "R") for r, (kohm, mpn) in LIMIT_RESISTORS.items()),
+        *((r, mpn, f"{kohm}k", "R") for r, (kohm, mpn, _) in LIMIT_RESISTORS.items()),
         ("D1", USB_ESD_MPN, USB_ESD_MPN, "USB_ESD"),
         ("D7", VBUS_ESD_MPN, VBUS_ESD_MPN, "TVS"),
         ("D8", STATUS_MPN, STATUS_MPN, "RGB"),
         *((r, TARGET_ESD_MPN, TARGET_ESD_MPN, "TARGET_ESD") for r in ("D2", "D3", "D4", "D5")),
         *((r, PACK_MPN, "100", "PACK") for r in PACK_SIGNALS),
-        *((r, LDO_CAP_MPN, "4.7uF", "C") for r in ("C1", "C2", "C15", "C16")),
+        *((r, LDO_CAP_MPN, "4.7uF", "C") for r in ("C1", "C2", "C15")),
+        ("C17", "GRM188R60J475KE19D", "4.7uF", "C"),
+        *((r, LIM_OUT_MPN, "47uF", "C0805") for r in ("C16", "C18")),
         *((r, SERVICE_R_MPN, "220", "R") for r in ("R25", "R26")),
     ]
     for ref, mpn, val, role in checks:
@@ -226,8 +229,8 @@ def main():
         for f in FAIL:
             print("  -", f)
         sys.exit(1)
-    for ref, (kohm, _) in LIMIT_RESISTORS.items():
-        print(f"{ref} = {kohm}k, SGM2553D nominal ILIM ~{LIMIT_TYP_MA[ref]} mA")
+    for ref, (kohm, _, _) in LIMIT_RESISTORS.items():
+        print(f"{ref} = {kohm}k, SGM2593D nominal ILIM ~{LIMIT_TYP_MA[ref]} mA")
     print(f"VERIFY OK: all HPM5301IEG1 pinout, protection, DCDC & dual-limiter assertions passed ({len(nets)} nets, {len(components)} components)")
 
 

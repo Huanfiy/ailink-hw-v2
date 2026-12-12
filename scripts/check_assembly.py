@@ -57,6 +57,7 @@ def check(directory, board_path):
         (('L1',), cfg.DCDC_L_MPN),
         (('Y1',), cfg.XTAL_MPN),
         (('U4', 'U5'), cfg.LIM_SW_MPN),
+        (('C16', 'C18'), cfg.LIM_OUT_MPN),
         (('U3',), cfg.LDO_MPN),
         (('D1',), cfg.USB_ESD_MPN),
         (('D2', 'D3', 'D4', 'D5'), cfg.TARGET_ESD_MPN),
@@ -70,7 +71,19 @@ def check(directory, board_path):
             if actual != expected_mpn:
                 raise ValueError(f'{ref}: MPN {actual!r} != locked {expected_mpn!r}')
 
-    for ref, (kohm, mpn) in cfg.LIMIT_RESISTORS.items():
+    for ref in ('U4', 'U5', 'C16', 'C18'):
+        if (fps[ref].GetFieldText('MPN') != bom[ref]['MPN'] or positions[ref]['Val'] != bom[ref]['Value']
+                or fps[ref].GetValue() != bom[ref]['Value']):
+            raise ValueError(f'{ref}: inconsistent limiter part in BOM, PCB or placement')
+    for ref in ('U4', 'U5'):
+        fp = fps[ref]
+        paste = [p for p in fp.Pads() if p.IsOnLayer(pcbnew.B_Paste)]
+        windows = [pcbnew.ToMM(p.GetSize()) for p in paste if not p.GetNumber()]
+        if (sorted(p.GetNumber() for p in paste) != ['', '', '1', '2', '3', '4', '5', '6']
+                or windows != [(0.8, 0.6)] * 2 or any(p.IsOnLayer(pcbnew.F_Paste) for p in fp.Pads())):
+            raise ValueError(f'{ref}: expected 6 rear leads and 60% split EP paste')
+
+    for ref, (kohm, mpn, code) in cfg.LIMIT_RESISTORS.items():
         expected_value = f'{kohm}k'
         if (bom[ref]['MPN'] != mpn or bom[ref]['Value'] != expected_value
                 or positions[ref]['Val'] != expected_value
@@ -78,8 +91,8 @@ def check(directory, board_path):
             raise ValueError(f'{ref}: expected {expected_value} / {mpn} in BOM, PCB and placement data')
 
         for source, spec in (('BOM', bom[ref]['Spec']), ('PCB', fps[ref].GetFieldText('Spec'))):
-            if not re.search(rf'\b{cfg.LIMIT_RESISTOR_LCSC}\b', spec):
-                raise ValueError(f'{ref}: expected {cfg.LIMIT_RESISTOR_LCSC} in {source} spec')
+            if not re.search(rf'\b{code}\b', spec):
+                raise ValueError(f'{ref}: expected {code} in {source} spec')
 
     # DNP footprints (J3, J4) must not carry paste apertures.
     for ref in fps.keys() - fitted:
@@ -101,7 +114,7 @@ def check(directory, board_path):
 
     print(
         f'PASS: ailink-hv2 {cfg.REVISION}, {len(bom)} BOM references, {len(positions)} placements; '
-        f'locked MPNs verified; R36/R37 {cfg.LIMIT_RESISTOR_LCSC}; '
+        'locked MPNs, R36/R37 codes and SGM2593D split EP paste verified; '
         f'DNP paste clean; U1 EP {len(u1_ep_paste)}-window paste'
     )
 

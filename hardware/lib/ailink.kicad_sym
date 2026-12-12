@@ -1940,7 +1940,7 @@
     )
     (embedded_fonts no)
   )
-  (symbol "SGM2553DYTDI6G/TR"
+  (symbol "SGM2593DXTDI6G/TR"
     (pin_names
       (offset 0.508)
     )
@@ -1954,7 +1954,7 @@
         )
       )
     )
-    (property "Value" "SGM2553DYTDI6G/TR"
+    (property "Value" "SGM2593DXTDI6G/TR"
       (at 0 -10.16 0)
       (effects
         (font
@@ -1962,7 +1962,7 @@
         )
       )
     )
-    (property "Footprint" "ailink:SGM2553D_TDFN2x2-6L"
+    (property "Footprint" "ailink:SGM2593D_TDFN2x2-6AL"
       (at 0 0 0)
       (hide yes)
       (effects
@@ -1971,7 +1971,7 @@
         )
       )
     )
-    (property "Datasheet" "https://www.sg-micro.com/rect/assets/dc9ebb62-2e54-4caf-ab9f-1f6ae3210c46/SGM2553_SGM2553D.pdf"
+    (property "Datasheet" "https://www.sg-micro.com/rect/assets/4c0699d6-d8dc-4bdd-bbb6-45bdec34c0f8/SGM2593_SGM2593D.pdf"
       (at 0 0 0)
       (hide yes)
       (effects
@@ -1980,7 +1980,7 @@
         )
       )
     )
-    (property "Description" "SGMICRO SGM2553D precision adjustable current-limited power switch, TDFN-2x2-6L"
+    (property "Description" "SGMICRO SGM2593D current-limited switch with quick output discharge, TDFN-2x2-6AL"
       (at 0 0 0)
       (hide yes)
       (effects
@@ -1989,7 +1989,7 @@
         )
       )
     )
-    (symbol "SGM2553DYTDI6G/TR_0_1"
+    (symbol "SGM2593DXTDI6G/TR_0_1"
       (rectangle
         (start -7.62 7.62)
         (end 7.62 -7.62)
@@ -2002,11 +2002,11 @@
         )
       )
     )
-    (symbol "SGM2553DYTDI6G/TR_1_1"
+    (symbol "SGM2593DXTDI6G/TR_1_1"
       (pin power_in line
         (at -10.16 5.08 0)
         (length 2.54)
-        (name "IN"
+        (name "VIN"
           (effects
             (font
               (size 1 1)
@@ -2060,7 +2060,7 @@
       (pin power_out line
         (at 10.16 5.08 180)
         (length 2.54)
-        (name "OUT"
+        (name "VOUT"
           (effects
             (font
               (size 1 1)

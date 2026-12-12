@@ -42,7 +42,7 @@ def main():
     element(root, 'desc', id='desc').text = (
         f'同一块 {size} 四层产品板（无 VIPPO、无外置 Flash、无外置 USB PHY）。USB-C 在左，2×6 夹板针在右。'
         '正面为 HPM5301IEG1、正面内联 USB ESD D1、正面零换层 24 MHz 无源晶振 Y1、双 UART 与逐针对齐的四颗通信灯，PWR 与 RGB STATUS 在 USB 两侧。'
-        '背面沿长轴翻面显示 BCT2057 LDO、双路 SGM2553D 限流开关、超薄 DCDC 电感 L1、ESD、ISP/JTAG 触点。'
+        '背面沿长轴翻面显示 BCT2057 LDO、双路 SGM2593D 限流开关、超薄 DCDC 电感 L1、ESD、ISP/JTAG 触点。'
         '长边各四个可选焊接 GPIO 孔，无用户按键。元件中心和焊盘来自 PCB，器件本体为示意。'
     )
     element(root, 'style').text = 'text{font-family:"Noto Sans CJK SC","DejaVu Sans",sans-serif}'
@@ -56,6 +56,7 @@ def main():
         'U3': (2.0, 2.0),
         'U4': (2.0, 2.0),
         'U5': (2.0, 2.0),
+        'C16': (2.0, 1.25), 'C18': (2.0, 1.25),
         'L1': (2.0, 1.6),
         'Y1': (3.2, 2.5),
         'D1': (1.2, 1.6),

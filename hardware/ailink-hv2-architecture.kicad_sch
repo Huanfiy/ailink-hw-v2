@@ -25,7 +25,7 @@
     )
     (uuid "2baf805c-fa3e-43fb-b810-3057ca7a762e")
   )
-  (text "32 x 18 mm | 4-Layer 1.6 mm | Non-VIPPO (2x2 EP) | Front USB & XTAL | Dual SGM2553D Limiters"
+  (text "32 x 18 mm | 4-Layer 1.6 mm | Non-VIPPO (2x2 EP) | Front USB & XTAL | Dual SGM2593D Limiters"
     (exclude_from_sim no)
     (at 22 31 0)
     (effects
@@ -174,7 +174,7 @@
     )
     (uuid "952e834d-4c3d-49e6-bb57-37d05e1f2cf6")
   )
-  (text "U4: SGM2553D (J2.2 5V, ILIM ~300mA)"
+  (text "U4: SGM2593D (J2.2 5V, ILIM ~300mA)"
     (exclude_from_sim no)
     (at 25 122.5 0)
     (effects
@@ -187,7 +187,7 @@
     )
     (uuid "f6488e90-5e22-4e85-95e4-3bd1da65bdcd")
   )
-  (text "U5: SGM2553D (J2.6 3.3V, ILIM ~300mA)"
+  (text "U5: SGM2593D (J2.6 3.3V, ILIM ~150mA)"
     (exclude_from_sim no)
     (at 25 127 0)
     (effects

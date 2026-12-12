@@ -4666,7 +4666,7 @@
         )
       )
     )
-    (symbol "ailink:SGM2553DYTDI6G/TR"
+    (symbol "ailink:SGM2593DXTDI6G/TR"
       (pin_names
         (offset 0.508)
       )
@@ -4680,7 +4680,7 @@
           )
         )
       )
-      (property "Value" "SGM2553DYTDI6G/TR"
+      (property "Value" "SGM2593DXTDI6G/TR"
         (at 0 -10.16 0)
         (effects
           (font
@@ -4688,7 +4688,7 @@
           )
         )
       )
-      (property "Footprint" "ailink:SGM2553D_TDFN2x2-6L"
+      (property "Footprint" "ailink:SGM2593D_TDFN2x2-6AL"
         (at 0 0 0)
         (hide yes)
         (effects
@@ -4697,7 +4697,7 @@
           )
         )
       )
-      (property "Datasheet" "https://www.sg-micro.com/rect/assets/dc9ebb62-2e54-4caf-ab9f-1f6ae3210c46/SGM2553_SGM2553D.pdf"
+      (property "Datasheet" "https://www.sg-micro.com/rect/assets/4c0699d6-d8dc-4bdd-bbb6-45bdec34c0f8/SGM2593_SGM2593D.pdf"
         (at 0 0 0)
         (hide yes)
         (effects
@@ -4706,7 +4706,7 @@
           )
         )
       )
-      (property "Description" "SGMICRO SGM2553D precision adjustable current-limited power switch, TDFN-2x2-6L"
+      (property "Description" "SGMICRO SGM2593D current-limited switch with quick output discharge, TDFN-2x2-6AL"
         (at 0 0 0)
         (hide yes)
         (effects
@@ -4715,7 +4715,7 @@
           )
         )
       )
-      (symbol "SGM2553DYTDI6G/TR_0_1"
+      (symbol "SGM2593DXTDI6G/TR_0_1"
         (rectangle
           (start -7.62 7.62)
           (end 7.62 -7.62)
@@ -4728,11 +4728,11 @@
           )
         )
       )
-      (symbol "SGM2553DYTDI6G/TR_1_1"
+      (symbol "SGM2593DXTDI6G/TR_1_1"
         (pin power_in line
           (at -10.16 5.08 0)
           (length 2.54)
-          (name "IN"
+          (name "VIN"
             (effects
               (font
                 (size 1 1)
@@ -4786,7 +4786,7 @@
         (pin power_out line
           (at 10.16 5.08 180)
           (length 2.54)
-          (name "OUT"
+          (name "VOUT"
             (effects
               (font
                 (size 1 1)
@@ -8380,7 +8380,7 @@
     )
     (uuid "ca7f1d9c-25a9-4008-9dd7-752e3ecfc412")
   )
-  (text "2. POWER: 3.3V LDO & J2 DUAL SGM2553D LIMITERS"
+  (text "2. POWER: 3.3V LDO & J2 DUAL SGM2593D LIMITERS"
     (exclude_from_sim no)
     (at 17.78 119.38 0)
     (effects
@@ -9182,7 +9182,7 @@
     (uuid "6eb0a593-c572-4404-8ebc-d3156148cc4a")
   )
   (symbol
-    (lib_id "ailink:SGM2553DYTDI6G/TR")
+    (lib_id "ailink:SGM2593DXTDI6G/TR")
     (at 68.58 187.96 0)
     (unit 1)
     (exclude_from_sim no)
@@ -9201,7 +9201,7 @@
         )
       )
     )
-    (property "Value" "SGM2553DYTDI6G/TR"
+    (property "Value" "SGM2593DXTDI6G/TR"
       (at 68.58 179.07 0)
       (effects
         (font
@@ -9211,7 +9211,7 @@
         )
       )
     )
-    (property "Footprint" "ailink:SGM2553D_TDFN2x2-6L"
+    (property "Footprint" "ailink:SGM2593D_TDFN2x2-6AL"
       (at 68.58 187.96 0)
       (hide yes)
       (effects
@@ -9238,7 +9238,7 @@
         )
       )
     )
-    (property "MPN" "SGM2553DYTDI6G/TR"
+    (property "MPN" "SGM2593DXTDI6G/TR"
       (at 68.58 187.96 0)
       (hide yes)
       (effects
@@ -9247,7 +9247,7 @@
         )
       )
     )
-    (property "Spec" "SGMICRO SGM2553D TDFN-2x2-6L, 0.8mm, current-limit + RCB"
+    (property "Spec" "SGMICRO TDFN-2x2-6AL, ILIM + quick discharge"
       (at 68.58 187.96 0)
       (hide yes)
       (effects
@@ -9591,7 +9591,7 @@
         )
       )
     )
-    (property "Value" "127k"
+    (property "Value" "23.2k"
       (at 45.974 200.66 0)
       (effects
         (font
@@ -9628,7 +9628,7 @@
         )
       )
     )
-    (property "MPN" "RC0402FR-07127KL"
+    (property "MPN" "RC0402FR-0723K2L"
       (at 50.8 199.39 0)
       (hide yes)
       (effects
@@ -9637,7 +9637,7 @@
         )
       )
     )
-    (property "Spec" "YAGEO C138061 0402 ±1%, 127k, SGM2553D ILIM ~300mA typ"
+    (property "Spec" "YAGEO C163477 0402 ±1%, 23.2k, SGM2593D ILIM"
       (at 50.8 199.39 0)
       (hide yes)
       (effects
@@ -9796,7 +9796,7 @@
         )
       )
     )
-    (property "Value" "4.7uF"
+    (property "Value" "47uF"
       (at 97.155 196.85 0)
       (effects
         (font
@@ -9806,7 +9806,7 @@
         )
       )
     )
-    (property "Footprint" "ailink:Product_C_0603_1608Metric"
+    (property "Footprint" "ailink:Product_C_0805_2012Metric"
       (at 91.44 195.58 0)
       (hide yes)
       (effects
@@ -9833,7 +9833,7 @@
         )
       )
     )
-    (property "MPN" "GRM188R61E475KE11D"
+    (property "MPN" "CL21A476MQCLRNC"
       (at 91.44 195.58 0)
       (hide yes)
       (effects
@@ -9842,7 +9842,7 @@
         )
       )
     )
-    (property "Spec" "0603 X5R 25V, 4.7uF ±10%"
+    (property "Spec" "0805 X5R 6.3V, 47uF ±20%, H ≤ 0.95mm"
       (at 91.44 195.58 0)
       (hide yes)
       (effects
@@ -10065,7 +10065,7 @@
     (uuid "4e2a1a99-75bb-462d-b4c0-fbea77ad60a1")
   )
   (symbol
-    (lib_id "ailink:SGM2553DYTDI6G/TR")
+    (lib_id "ailink:SGM2593DXTDI6G/TR")
     (at 68.58 238.76 0)
     (unit 1)
     (exclude_from_sim no)
@@ -10084,7 +10084,7 @@
         )
       )
     )
-    (property "Value" "SGM2553DYTDI6G/TR"
+    (property "Value" "SGM2593DXTDI6G/TR"
       (at 68.58 229.87 0)
       (effects
         (font
@@ -10094,7 +10094,7 @@
         )
       )
     )
-    (property "Footprint" "ailink:SGM2553D_TDFN2x2-6L"
+    (property "Footprint" "ailink:SGM2593D_TDFN2x2-6AL"
       (at 68.58 238.76 0)
       (hide yes)
       (effects
@@ -10121,7 +10121,7 @@
         )
       )
     )
-    (property "MPN" "SGM2553DYTDI6G/TR"
+    (property "MPN" "SGM2593DXTDI6G/TR"
       (at 68.58 238.76 0)
       (hide yes)
       (effects
@@ -10130,7 +10130,7 @@
         )
       )
     )
-    (property "Spec" "SGMICRO SGM2553D TDFN-2x2-6L, 0.8mm, current-limit + RCB"
+    (property "Spec" "SGMICRO TDFN-2x2-6AL, ILIM + quick discharge"
       (at 68.58 238.76 0)
       (hide yes)
       (effects
@@ -10474,7 +10474,7 @@
         )
       )
     )
-    (property "Value" "127k"
+    (property "Value" "47k"
       (at 45.974 251.46 0)
       (effects
         (font
@@ -10511,7 +10511,7 @@
         )
       )
     )
-    (property "MPN" "RC0402FR-07127KL"
+    (property "MPN" "RC0402FR-0747KL"
       (at 50.8 250.19 0)
       (hide yes)
       (effects
@@ -10520,7 +10520,7 @@
         )
       )
     )
-    (property "Spec" "YAGEO C138061 0402 ±1%, 127k, SGM2553D ILIM ~300mA typ"
+    (property "Spec" "YAGEO C93943 0402 ±1%, 47k, SGM2593D ILIM"
       (at 50.8 250.19 0)
       (hide yes)
       (effects
@@ -10679,7 +10679,7 @@
         )
       )
     )
-    (property "Value" "4.7uF"
+    (property "Value" "47uF"
       (at 97.155 247.65 0)
       (effects
         (font
@@ -10689,7 +10689,7 @@
         )
       )
     )
-    (property "Footprint" "ailink:Product_C_0603_1608Metric"
+    (property "Footprint" "ailink:Product_C_0805_2012Metric"
       (at 91.44 246.38 0)
       (hide yes)
       (effects
@@ -10716,7 +10716,7 @@
         )
       )
     )
-    (property "MPN" "GRM188R60J475KE19D"
+    (property "MPN" "CL21A476MQCLRNC"
       (at 91.44 246.38 0)
       (hide yes)
       (effects
@@ -10725,7 +10725,7 @@
         )
       )
     )
-    (property "Spec" "0603 X5R 6.3V, 4.7uF ±10%"
+    (property "Spec" "0805 X5R 6.3V, 47uF ±20%, H ≤ 0.95mm"
       (at 91.44 246.38 0)
       (hide yes)
       (effects

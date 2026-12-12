@@ -118,20 +118,20 @@ def ldo_footprint():
 
 
 def lim_sw_footprint():
-    """SGM2553D Rev.A.3 p.9 recommended land pattern: TDFN-2x2-6L (0.65mm pitch, EP 0.80x1.40mm)."""
+    """SGM2593D Rev.B.2 pp.3,12: rotate the land drawing to match the pin-1 top view."""
     name = FP['LIM_SW'].split(':')[1]
     lines = [f'(footprint "{name}" (version 20260206) (generator pcbnew) (layer "F.Cu") (attr smd)',
-             ' (descr "SGMICRO SGM2553D TDFN-2x2-6L; Rev.A.3 p.9 recommended lands; pad 7 = EP GND")',
+             ' (descr "SGMICRO SGM2593D TDFN-2x2-6AL; Rev.B.2 p.12 lands; pad 7 = EP GND; 60% EP paste")',
              ' (property "Reference" "U" (at 0 -2) (layer "F.Fab") (hide yes))',
              f' (property "Value" "{name}" (at 0 2) (layer "F.Fab") (hide yes))',
              ' (fp_poly (pts (xy -1 -0.65) (xy -0.65 -1) (xy 1 -1) (xy 1 1) (xy -1 1)) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))',
              ' (fp_rect (start -1.55 -1.25) (end 1.55 1.25) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))']
-    # Outer span 2.60mm with 0.65mm pad length -> centre x = ±0.975mm; width = 0.24mm; EP 0.80 x 1.40mm.
-    pads = [(7, 0, 0, 0.80, 1.40)]
-    for n, y in enumerate((-0.65, 0.0, 0.65, 0.65, 0.0, -0.65), 1):
-        pads.append((n, -0.975 if n <= 3 else 0.975, y, 0.65, 0.24))
-    for pin, x, y, w, h in pads:
-        lines.append(f' (pad "{pin}" smd rect (at {x:g} {y:g}) (size {w:g} {h:g}) (layers "F.Cu" "F.Mask" "F.Paste"))')
+    lines.append(' (pad "7" smd rect (at 0 0) (size 1 1.6) (layers "F.Cu" "F.Mask"))')
+    for y in (-0.4, 0.4):
+        lines.append(f' (pad "" smd rect (at 0 {y}) (size 0.8 0.6) (layers "F.Paste"))')
+    for pin, y in enumerate((-0.65, 0, 0.65, 0.65, 0, -0.65), 1):
+        x = -1.025 if pin <= 3 else 1.025  # 2.60 mm overall span
+        lines.append(f' (pad "{pin}" smd rect (at {x} {y}) (size 0.55 0.3) (layers "F.Cu" "F.Mask" "F.Paste"))')
     lines.append(' (model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/DFN-6-1EP_2x2mm_P0.65mm_EP1x1.6mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))')
     return '\n'.join(lines + [')', ''])
 
@@ -216,7 +216,7 @@ def ldo_symbol():
 
 
 def lim_sw_symbol():
-    """SGM2553DYTDI6G/TR precision adjustable current-limited switch (TDFN-2x2-6L)."""
+    """SGM2593DXTDI6G/TR current-limited switch with output discharge (TDFN-2x2-6AL)."""
     font = '(effects (font (size 1.27 1.27)))'
     pin_font = '(effects (font (size 1 1)))'
     name = LIM_SW_MPN
@@ -225,16 +225,16 @@ def lim_sw_symbol():
         f'(property "Reference" "U" (at 0 10.16 0) {font})',
         f'(property "Value" "{name}" (at 0 -10.16 0) {font})',
         f'(property "Footprint" "{FP["LIM_SW"]}" (at 0 0 0) (hide yes) {font})',
-        f'(property "Datasheet" "https://www.sg-micro.com/rect/assets/dc9ebb62-2e54-4caf-ab9f-1f6ae3210c46/SGM2553_SGM2553D.pdf" (at 0 0 0) (hide yes) {font})',
-        f'(property "Description" "SGMICRO SGM2553D precision adjustable current-limited power switch, TDFN-2x2-6L" (at 0 0 0) (hide yes) {font})',
+        f'(property "Datasheet" "https://www.sg-micro.com/rect/assets/4c0699d6-d8dc-4bdd-bbb6-45bdec34c0f8/SGM2593_SGM2593D.pdf" (at 0 0 0) (hide yes) {font})',
+        f'(property "Description" "SGMICRO SGM2593D current-limited switch with quick output discharge, TDFN-2x2-6AL" (at 0 0 0) (hide yes) {font})',
         f'(symbol "{name}_0_1" (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background))))',
         f'(symbol "{name}_1_1"',
         # Left: IN (6), EN (4), ILIM (2)
-        f'(pin power_in line (at -10.16 5.08 0) (length 2.54) (name "IN" {pin_font}) (number "6" {font}))',
+        f'(pin power_in line (at -10.16 5.08 0) (length 2.54) (name "VIN" {pin_font}) (number "6" {font}))',
         f'(pin input line (at -10.16 0 0) (length 2.54) (name "EN" {pin_font}) (number "4" {font}))',
         f'(pin passive line (at -10.16 -5.08 0) (length 2.54) (name "ILIM" {pin_font}) (number "2" {font}))',
         # Right: OUT (1), ~{FAULT} (3)
-        f'(pin power_out line (at 10.16 5.08 180) (length 2.54) (name "OUT" {pin_font}) (number "1" {font}))',
+        f'(pin power_out line (at 10.16 5.08 180) (length 2.54) (name "VOUT" {pin_font}) (number "1" {font}))',
         f'(pin open_collector line (at 10.16 -5.08 180) (length 2.54) (name "~{{FAULT}}" {pin_font}) (number "3" {font}))',
         # Bottom: GND (5), EP (7)
         f'(pin power_in line (at -2.54 -10.16 90) (length 2.54) (name "GND" {pin_font}) (number "5" {font}))',

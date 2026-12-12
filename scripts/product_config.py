@@ -71,12 +71,12 @@ def j2_row(pin):
 MCU_MPN = 'HPM5301IEG1'
 DCDC_L_MPN = 'DFE201610E-4R7M=P2'
 XTAL_MPN = 'X322524MLB4SI'
-LIM_SW_MPN = 'SGM2553DYTDI6G/TR'
-
-# SGM2553D ILIM resistors (kΩ, fitted MPN). J2 powers one target rail at a time.
-LIMIT_RESISTORS = dict.fromkeys(('R36', 'R37'), (127, 'RC0402FR-07127KL'))
-LIMIT_RESISTOR_LCSC = 'C138061'
-LIMIT_TYP_MA = {ref: round(39000 / (kohm + 3)) for ref, (kohm, _) in LIMIT_RESISTORS.items()}
+LIM_SW_MPN = 'SGM2593DXTDI6G/TR'
+LIM_OUT_MPN = 'CL21A476MQCLRNC'
+# Fixed ILIM: kΩ, fitted MPN, LCSC. SGM2593D Rev.B.2 eq. (1), typical only.
+LIMIT_RESISTORS = {'R36': (23.2, 'RC0402FR-0723K2L', 'C163477'),
+                   'R37': (47, 'RC0402FR-0747KL', 'C93943')}
+LIMIT_TYP_MA = {ref: round(6612 / kohm**0.982) for ref, (kohm, *_) in LIMIT_RESISTORS.items()}
 
 STATUS_MPN = 'WS2812B-2020-V6'
 VBUS_ESD_MPN = 'H5VL10B'
@@ -105,7 +105,8 @@ FP = {
     "XTAL": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
     "DCDC_L": "Inductor_SMD:L_Murata_DFE201610P",
     "LDO": "ailink:BCT2057_DFN2x2-6L",
-    "LIM_SW": "ailink:SGM2553D_TDFN2x2-6L",
+    "LIM_SW": "ailink:SGM2593D_TDFN2x2-6AL",
+    "C0805": "Capacitor_SMD:C_0805_2012Metric",
     "PACK": "Resistor_SMD:R_Array_Convex_4x0402",
     "USB_ESD": "Package_TO_SOT_SMD:SOT-563",
     "TARGET_ESD": "ailink:BORN_DFN2510-10L",
