@@ -1,0 +1,845 @@
+(kicad_sch
+  (version 20250610)
+  (generator "eeschema")
+  (generator_version "9.99")
+  (uuid "e8c4b620-5301-4b20-9a01-7c2f418a0001")
+  (paper "A3")
+  (title_block
+    (title "ailink-hv2 — System Architecture (v2.0)")
+    (date "2026-12-11")
+    (rev "v2.0")
+    (company "ailink-hv2 project")
+  )
+  (lib_symbols)
+  (text "ailink-hv2 (v2.0) — HPM5301IEG1 Single-Chip High-Speed USB Debug Tool"
+    (exclude_from_sim no)
+    (at 22 24 0)
+    (effects
+      (font
+        (face "Times New Roman")
+        (size 4 4)
+        (bold yes)
+        (color 20 50 85 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "2baf805c-fa3e-43fb-b810-3057ca7a762e")
+  )
+  (text "32 x 18 mm | 4-Layer 1.6 mm | Non-VIPPO (2x2 EP) | Front USB & XTAL | Dual SGM2553D Limiters"
+    (exclude_from_sim no)
+    (at 22 31 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 2 2)
+        (color 75 90 105 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "7f112c78-6a9b-4b31-94bc-58c88455107c")
+  )
+  (rectangle
+    (start 22 48)
+    (end 92 86)
+    (radius 2)
+    (stroke
+      (width 0.35)
+      (type solid)
+      (color 179 58 48 1)
+    )
+    (fill
+      (type color)
+      (color 253 244 242 1)
+    )
+    (uuid "55d1ff0a-14d1-4a74-a661-8af4b207f8a3")
+  )
+  (text "J1 USB-C + Front D1"
+    (exclude_from_sim no)
+    (at 25 54 0)
+    (effects
+      (font
+        (face "Times New Roman")
+        (size 2.4 2.4)
+        (bold yes)
+        (color 179 58 48 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "2df8b320-18cc-47a0-9a39-8cc66871a316")
+  )
+  (text "HRO TYPE-C-31-M-12 (5.1k CC1/CC2)"
+    (exclude_from_sim no)
+    (at 25 59.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "cc985991-1ad7-4188-856c-3f97619e778b")
+  )
+  (text "D1: USBLC6-2P6(UMW) on Front L1"
+    (exclude_from_sim no)
+    (at 25 64 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "c33183a4-a55f-4e77-8eb1-47150fce2800")
+  )
+  (text "90 ohm diff pair, 0 vias to MCU"
+    (exclude_from_sim no)
+    (at 25 68.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "f9b1398b-7d53-4e7d-8f17-45dc018edaea")
+  )
+  (text "D7: H5VL10B VBUS ESD + RC shield"
+    (exclude_from_sim no)
+    (at 25 73 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "89b5340a-b2a8-466a-9f07-d6776f20234c")
+  )
+  (rectangle
+    (start 22 102)
+    (end 92 148)
+    (radius 2)
+    (stroke
+      (width 0.35)
+      (type solid)
+      (color 157 76 31 1)
+    )
+    (fill
+      (type color)
+      (color 253 246 238 1)
+    )
+    (uuid "68017908-8109-494b-b479-05849bf32636")
+  )
+  (text "U3 LDO & Dual Limiters"
+    (exclude_from_sim no)
+    (at 25 108 0)
+    (effects
+      (font
+        (face "Times New Roman")
+        (size 2.4 2.4)
+        (bold yes)
+        (color 157 76 31 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "25797074-1c3f-48fe-a836-6e4f854f3b4f")
+  )
+  (text "U3: BCT2057ELT33-TR (3.3V 1A LDO)"
+    (exclude_from_sim no)
+    (at 25 113.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "c4d6e1f7-134a-48e2-9b09-9bca6d0f2794")
+  )
+  (text "Low-ripple analog/USB/clock rail"
+    (exclude_from_sim no)
+    (at 25 118 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "952e834d-4c3d-49e6-bb57-37d05e1f2cf6")
+  )
+  (text "U4: SGM2553D (J2.2 5V, ILIM ~300mA)"
+    (exclude_from_sim no)
+    (at 25 122.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "f6488e90-5e22-4e85-95e4-3bd1da65bdcd")
+  )
+  (text "U5: SGM2553D (J2.6 3.3V, ILIM ~300mA)"
+    (exclude_from_sim no)
+    (at 25 127 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "43b876a4-be34-45a7-a36b-b49aae1fbc59")
+  )
+  (text "Active reverse-voltage blocking"
+    (exclude_from_sim no)
+    (at 25 131.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "6dffa78f-05cd-49f4-979b-6a5e124cf64d")
+  )
+  (rectangle
+    (start 22 162)
+    (end 92 206)
+    (radius 2)
+    (stroke
+      (width 0.35)
+      (type solid)
+      (color 60 85 110 1)
+    )
+    (fill
+      (type color)
+      (color 242 247 252 1)
+    )
+    (uuid "23012722-7a6d-4993-9e19-10bb98e71d8a")
+  )
+  (text "Indicators & Factory"
+    (exclude_from_sim no)
+    (at 25 168 0)
+    (effects
+      (font
+        (face "Times New Roman")
+        (size 2.4 2.4)
+        (bold yes)
+        (color 60 85 110 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "f1145e4e-0d3f-4b5e-b209-14b56c5f541e")
+  )
+  (text "D9: PWR | D8: WS2812B RGB (PA03)"
+    (exclude_from_sim no)
+    (at 25 173.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "0477a2fd-64b1-4461-8f87-9891abccfe28")
+  )
+  (text "D10-D13: 4x low-active UART LEDs"
+    (exclude_from_sim no)
+    (at 25 178 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "88ad83ec-4675-4495-87ab-bb6484616d22")
+  )
+  (text "J6 (2x3 inward): UART0 ISP/RST/BOOT0"
+    (exclude_from_sim no)
+    (at 25 182.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "e5b0605a-3872-4c36-a023-fbb9cc57086d")
+  )
+  (text "J7 (1x4 back): 4-wire JTAG / SPI0"
+    (exclude_from_sim no)
+    (at 25 187 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "50d4a113-145b-44c0-9c78-b71f306897c1")
+  )
+  (rectangle
+    (start 134 54)
+    (end 248 198)
+    (radius 2)
+    (stroke
+      (width 0.35)
+      (type solid)
+      (color 20 95 138 1)
+    )
+    (fill
+      (type color)
+      (color 238 246 252 1)
+    )
+    (uuid "21b17c93-7c7e-4fee-ae1a-dec211e2b2a6")
+  )
+  (text "U1: HPM5301IEG1 (QFN48, 6x6mm)"
+    (exclude_from_sim no)
+    (at 137 60 0)
+    (effects
+      (font
+        (face "Times New Roman")
+        (size 2.4 2.4)
+        (bold yes)
+        (color 20 95 138 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "01b30d72-94f1-4468-a3d9-5f839b3530fb")
+  )
+  (text "360 MHz RISC-V RV32-IMAFDCBP"
+    (exclude_from_sim no)
+    (at 137 65.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "49b62c39-7339-4d57-81ca-5153b700283b")
+  )
+  (text "1 MB Internal XPI Flash | 288 KB SRAM"
+    (exclude_from_sim no)
+    (at 137 70 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "33d9dfea-a12d-4921-83d1-6d77de65fd10")
+  )
+  (text "Built-in USB 2.0 HS PHY (PA24/PA25)"
+    (exclude_from_sim no)
+    (at 137 74.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "97ef8e2f-83bf-4824-919d-33b7540f4964")
+  )
+  (text "EP1-EP15: 3x CDC ACM + CMSIS-DAP v2"
+    (exclude_from_sim no)
+    (at 137 79 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "3f176920-a5a4-4a98-84a4-aea868292b11")
+  )
+  (text "----------------------------------------"
+    (exclude_from_sim no)
+    (at 137 83.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "ed4abbcc-0789-44d4-9958-9a0ec502dab4")
+  )
+  (text "Internal Buck DCDC -> VDD_SOC (1.15V)"
+    (exclude_from_sim no)
+    (at 137 88 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "dc5556f8-39fc-452c-97fe-0c35743a1515")
+  )
+  (text "L1: Murata DFE201610E 4.7uH (H<=1.0mm)"
+    (exclude_from_sim no)
+    (at 137 92.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "82e1fea9-d909-4032-b3df-35e08dbdb043")
+  )
+  (text "C19/C20: 2x 22uF 0603 (44uF) + 5x 100nF"
+    (exclude_from_sim no)
+    (at 137 97 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "cb5e2df0-e73b-479f-a0d7-867cfe8fba6e")
+  )
+  (text "Y1: 24MHz Passive XTAL (CL=9pF) + 2x12pF"
+    (exclude_from_sim no)
+    (at 137 101.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "3f7293bc-0f42-4f0f-b9de-47def9b70e48")
+  )
+  (text "----------------------------------------"
+    (exclude_from_sim no)
+    (at 137 106 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "ee1f49e9-e468-4453-b93f-b3834ef9cbb5")
+  )
+  (text "EP (Pin 49) = Sole VSS Ground Pad"
+    (exclude_from_sim no)
+    (at 137 110.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "3177d406-9bb0-4e0f-9dc3-c2f3d782e0f9")
+  )
+  (text "Non-VIPPO: 2x2 EP vias + 3.1mm keepout"
+    (exclude_from_sim no)
+    (at 137 115 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "a10eea7e-eccb-4ace-b565-88571fa9f92e")
+  )
+  (rectangle
+    (start 292 48)
+    (end 392 112)
+    (radius 2)
+    (stroke
+      (width 0.35)
+      (type solid)
+      (color 21 109 89 1)
+    )
+    (fill
+      (type color)
+      (color 238 250 246 1)
+    )
+    (uuid "cd16ed65-a5e7-4bb3-9a8f-3ab6d017e44b")
+  )
+  (text "J2 Target Straddle (2x6, 2.54mm)"
+    (exclude_from_sim no)
+    (at 295 54 0)
+    (effects
+      (font
+        (face "Times New Roman")
+        (size 2.4 2.4)
+        (bold yes)
+        (color 21 109 89 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "0066fed9-d5f1-4fbb-a1d5-9f2366b6b216")
+  )
+  (text "UART1 (CDC0): PB15/PB14 (UART3, 10 Mbaud)"
+    (exclude_from_sim no)
+    (at 295 59.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "f9dfce1f-6212-4193-9d1c-881d2ea27a50")
+  )
+  (text "UART2 (CDC1): PB08/PB09 (UART2, 10 Mbaud)"
+    (exclude_from_sim no)
+    (at 295 64 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "822f2bf5-7df5-43fa-b711-2309fde9ff72")
+  )
+  (text "SWD: PA27(CLK) / PA26(DIO) / PA10(nRST)"
+    (exclude_from_sim no)
+    (at 295 68.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "b828e14e-3ea1-4ad5-b8c8-1243beb56a35")
+  )
+  (text "Protection: RN1/RN2 (100R) + D2/D3 ESD"
+    (exclude_from_sim no)
+    (at 295 73 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "a869ca32-1c64-4d8a-b29d-9e1b6f4d8f47")
+  )
+  (text "Power: use +5V_OUT OR +3V3_OUT, never both"
+    (exclude_from_sim no)
+    (at 295 77.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "7e5b01ed-f850-4f26-838d-f4cfa31466a5")
+  )
+  (text "All 15 target IOs: pure Hi-Z at reset"
+    (exclude_from_sim no)
+    (at 295 82 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "912eee95-f9fb-4899-b47c-b1f5ab0744da")
+  )
+  (rectangle
+    (start 292 126)
+    (end 392 206)
+    (radius 2)
+    (stroke
+      (width 0.35)
+      (type solid)
+      (color 21 109 89 1)
+    )
+    (fill
+      (type color)
+      (color 238 250 246 1)
+    )
+    (uuid "3fabb848-d495-4431-a52c-f4f41d10ddc5")
+  )
+  (text "J3 / J4 User GPIO G0-G7 (DNP PTH)"
+    (exclude_from_sim no)
+    (at 295 132 0)
+    (effects
+      (font
+        (face "Times New Roman")
+        (size 2.4 2.4)
+        (bold yes)
+        (color 21 109 89 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "6a09f105-f0c1-4452-887b-17bc5e2c6b49")
+  )
+  (text "G0-G3 (PB13-PB10): 4x 16-bit ADC0,"
+    (exclude_from_sim no)
+    (at 295 137.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "a683ec36-8c6c-4d46-956f-ef735ab571a3")
+  )
+  (text "  Full Hardware SPI2, UART2/3 RTS/CTS/DE,"
+    (exclude_from_sim no)
+    (at 295 142 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "bd3f9a17-1812-4a0c-be4d-78c80f887175")
+  )
+  (text "  ACMP Comparators, GPTMR PWM"
+    (exclude_from_sim no)
+    (at 295 146.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "36d7e5cb-e4f6-4577-b40e-516969799a43")
+  )
+  (text "G4/G5 (PA28/PA29): I2C3 (1 Mbps)"
+    (exclude_from_sim no)
+    (at 295 151 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "148cbca1-5884-4bff-9086-0eef82a9c71c")
+  )
+  (text "G6/G7 (PA30/PA31): GPIO (QFN48 MCAN3"
+    (exclude_from_sim no)
+    (at 295 155.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "e284264e-316a-4fea-b65e-d2508f93f90b")
+  )
+  (text "  pin-to-pin compatible for HPM5321/61)"
+    (exclude_from_sim no)
+    (at 295 160 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "942f778e-3556-478e-9e8c-b3b5291ca90a")
+  )
+  (text "Protection: RN3/RN4 (100R) + D4/D5 ESD"
+    (exclude_from_sim no)
+    (at 295 164.5 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.7 1.7)
+        (color 35 50 65 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "aa2b7921-101d-4ecb-8ad3-ab11d76d40ed")
+  )
+  (polyline
+    (pts
+      (xy 92 67)
+      (xy 134 67)
+    )
+    (stroke
+      (width 0.45)
+      (type solid)
+      (color 179 58 48 1)
+    )
+    (uuid "e2441178-db7b-4971-90ad-abaec836ce74")
+  )
+  (text "USB HS D+/D-"
+    (exclude_from_sim no)
+    (at 97 64 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.6 1.6)
+        (bold yes)
+        (color 179 58 48 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "f4c9babd-327e-4656-bb85-d2d05256dee1")
+  )
+  (polyline
+    (pts
+      (xy 92 125)
+      (xy 134 125)
+    )
+    (stroke
+      (width 0.45)
+      (type solid)
+      (color 157 76 31 1)
+    )
+    (uuid "4f64a17c-46c4-4120-856e-105f10e9cc7c")
+  )
+  (text "+3V3 / VDDA"
+    (exclude_from_sim no)
+    (at 98 122 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.6 1.6)
+        (bold yes)
+        (color 157 76 31 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "0c5370dc-87b5-4018-a6ae-8e40c8ac9e86")
+  )
+  (polyline
+    (pts
+      (xy 92 184)
+      (xy 134 184)
+    )
+    (stroke
+      (width 0.45)
+      (type solid)
+      (color 60 85 110 1)
+    )
+    (uuid "86f79276-bc16-46de-82b8-8f22107ae4bd")
+  )
+  (text "ISP / JTAG / LEDs"
+    (exclude_from_sim no)
+    (at 95 181 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.6 1.6)
+        (bold yes)
+        (color 60 85 110 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "48332289-5a74-480c-b965-db37eac8d445")
+  )
+  (polyline
+    (pts
+      (xy 248 82)
+      (xy 292 82)
+    )
+    (stroke
+      (width 0.45)
+      (type solid)
+      (color 21 109 89 1)
+    )
+    (uuid "c6c7aba8-eb46-45dc-ba71-b0ec7bd16403")
+  )
+  (text "2x UART + SWD"
+    (exclude_from_sim no)
+    (at 254 79 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.6 1.6)
+        (bold yes)
+        (color 21 109 89 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "a83680df-a1e0-417c-930b-df83f4dbe01c")
+  )
+  (polyline
+    (pts
+      (xy 248 162)
+      (xy 292 162)
+    )
+    (stroke
+      (width 0.45)
+      (type solid)
+      (color 21 109 89 1)
+    )
+    (uuid "35502768-86f3-49f5-8f5d-218743e04496")
+  )
+  (text "8x Protected GPIO"
+    (exclude_from_sim no)
+    (at 251 159 0)
+    (effects
+      (font
+        (face "Arial")
+        (size 1.6 1.6)
+        (bold yes)
+        (color 21 109 89 1)
+      )
+      (justify left bottom)
+    )
+    (uuid "01047f8e-b742-4741-b4cf-2499affae860")
+  )
+  (sheet_instances
+    (path "/"
+      (page "1")
+    )
+  )
+  (embedded_fonts no)
+)

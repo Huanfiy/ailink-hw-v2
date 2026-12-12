@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 临时测试
+/tests/
+test_*.py
+*_test.py
+
+# KiCad：本地设置、缓存、备份、自动保存（不必入库）
+*.kicad_prl
+fp-info-cache
+*.bak
+*-bak
+*-bak*
+*.bck
+*-backups/
+_autosave-*
+\#auto_saved_files\#
+~*.lck
+*.tmp
+.history
+
+# 网表 / 中间文件
+*.dsn
+*.ses
+
+# 流水线产出不入库（本地生成即可）
+outputs/
+*.xml
+
+# 第三方二进制
+tools/*.jar
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*~
+*.swp
+refer/
+
+# AI 工具目录（个人环境，不入库）
+.claude/
+.cursor/
+.codex/
+.agents/
+.gemini/
