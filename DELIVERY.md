@@ -17,8 +17,8 @@
 
 本次导出匹配当前源文件 SHA-256（完整哈希清单见 `outputs/reports/verification.json`）：
 
-- `hardware/ailink-hv2.kicad_pcb`：`c3e3f018e999c9469c74039ae31792c3bd63c94bd7508013c47125a54c75172a`
-- `hardware/ailink-hv2.kicad_sch`：`00d10dd4f83fb3ac3ca249685b650bd6b4917461fc80396501708df367112b2a`
+- `hardware/ailink-hv2.kicad_pcb`：`3e08364acfa9300c7d6274ced1800b14db7125e8b96e271d6d3126a632d523d4`
+- `hardware/ailink-hv2.kicad_sch`：`f67bfc282cc3fd814be4dfe0fe680880e5d59161d793a20efaaea6855277e12d`
 - `hardware/ailink-hv2-architecture.kicad_sch`：`2a18dc92cdbcc22eda8ab0d614f957df6436eb98f3fde93b4838af7bb45a57bd`
 - `hardware/ailink-hv2.kicad_pro`：`6a8b5bc3368ef29dfc1ae9571d780ed57f4386c0f43a9e2f999da5d5a3c46108`
 
@@ -28,8 +28,8 @@
 | 原理图 ERC | `erc-report.txt` | **PASS** — `0 Errors, 0 Warnings` |
 | 重填铜 PCB DRC | `drc-report.json` | **PASS** — `0 violations, 0 unconnected_items, 0 schematic_parity` |
 | USB HS 几何 | `si-report.txt` | **PASS** — `D1` 正面内联、`F.Cu` 零换层；`HS/A` 7.867 / 6.222 mm（偏斜 1.645 mm ≤ 2.0）；`HS/B` 5.343 / 5.310 mm（偏斜 0.033 mm ≤ 2.0） |
-| 产品规则检查 | `product-check.txt` | **PASS** — `109 / 109` 通过；32 × 18 mm 四层板、105 颗 0.50/0.30 mm 双面盖油过孔、`L2` 零信号线且 USB 下地完整、`U1` EP 2×2 非 VIPPO + 背面避空、24 MHz 晶振正面零过孔、4/8/16 mil 线宽、电源与地焊盘入口、分支变宽及 IN/OUT/EN 检查通过 |
-| 装配与锁定料检查 | `assembly-check.txt` | **PASS** — 70 BOM 位号、69 SMT 贴片坐标（正面 21 / 背面 48，`J2` 二次夹板焊）、锁定 MPN 与 R36/R37 阻值、立创编号跨文件核验、DNP 无锡膏、`U1` EP 9 窗正面锡膏、`U4/U5` EP 各 2 窗背面锡膏 |
+| 产品规则检查 | `product-check.txt` | **PASS** — `109 / 109` 通过；32 × 18 mm 四层板、109 颗 0.50/0.30 mm 双面盖油过孔、`L2` 零信号线且 USB 下地完整、`U1` EP 2×2 非 VIPPO + 背面避空、24 MHz 晶振正面零过孔、4/8/16 mil 线宽、电源与地焊盘入口、分支变宽及 IN/OUT/EN 检查通过 |
+| 装配与锁定料检查 | `assembly-check.txt` | **PASS** — 70 BOM 位号、69 SMT 贴片坐标（正面 21 / 背面 48，`J2` 二次夹板焊）、锁定 MPN 与 R36/R37 阻值、立创编号跨文件核验、DNP 无锡膏、`U1` EP 9 窗正面锡膏与 4 过孔零重叠（≥ 0.10 mm 避让）、`U4/U5` EP 各 2 窗背面锡膏 |
 
 > 说明：`outputs/` 为生成目录不入 Git；运行下方命令可本地复现全部报告、PDF、BOM/POS 与制造包。紧凑布局与布线见 [设计基线 §2.8](docs/design/hv2-design-baseline.md#28-紧凑布局与布线)。
 

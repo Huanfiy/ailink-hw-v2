@@ -71,6 +71,14 @@ def product_variants(sources=None):
         if source == FP['MCU']:
             # KiCad 10 ships UQFN-48 6x6mm P0.4mm STEP (same 6x6mm QFN48 envelope).
             kicad_model(fp, 'Package_DFN_QFN.3dshapes/UQFN-48-1EP_6x6mm_P0.4mm_EP4.45x4.45mm.step')
+            # Clear the 2x2 non-VIPPO GND vias at (±0.725, ±0.725) mm: 9 windows 0.95x0.95 mm at {-1.45, 0, +1.45} mm (46% paste).
+            for pad in fp.Pads():
+                if pad.GetNumber() == '' and pad.IsOnLayer(pcbnew.F_Paste):
+                    pos = pad.GetPosition()
+                    sx = 1 if pos.x > 0 else (-1 if pos.x < 0 else 0)
+                    sy = 1 if pos.y > 0 else (-1 if pos.y < 0 else 0)
+                    pad.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(sx * 1.45), pcbnew.FromMM(sy * 1.45)))
+                    pad.SetSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.95), pcbnew.FromMM(0.95)))
         if source == FP['RGB']:
             project_model(fp, 'WS2812B-2020-V6.step')
         if source == FP['LED']:

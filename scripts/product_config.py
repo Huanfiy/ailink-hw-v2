@@ -69,13 +69,13 @@ def j2_row(pin):
 
 # Key MPNs (locked user-selected parts + frozen HV2 additions).
 MCU_MPN = 'HPM5301IEG1'
-DCDC_L_MPN = 'DFE201610E-4R7M=P2'
+DCDC_L_MPN = 'WPN201610H4R7MT'
 XTAL_MPN = 'X322524MLB4SI'
 LIM_SW_MPN = 'SGM2593DXTDI6G/TR'
-LIM_OUT_MPN = 'CL21A476MQCLRNC'
+LIM_OUT_MPN = 'CL21A476MQYNNNE'
 # Fixed ILIM: kΩ, fitted MPN, LCSC. SGM2593D Rev.B.2 eq. (1), typical only.
-LIMIT_RESISTORS = {'R36': (23.2, 'RC0402FR-0723K2L', 'C163477'),
-                   'R37': (47, 'RC0402FR-0747KL', 'C93943')}
+LIMIT_RESISTORS = {'R36': (24, '0402WGF2402TCE', 'C25769'),
+                   'R37': (47, '0402WGF4702TCE', 'C25792')}
 LIMIT_TYP_MA = {ref: round(6612 / kohm**0.982) for ref, (kohm, *_) in LIMIT_RESISTORS.items()}
 
 STATUS_MPN = 'WS2812B-2020-V6'
@@ -83,9 +83,9 @@ VBUS_ESD_MPN = 'H5VL10B'
 USB_ESD_MPN = 'USBLC6-2P6(UMW)'
 TARGET_ESD_MPN = 'TPD4S010DQAR-N'
 LDO_MPN = 'BCT2057ELT33-TR'
-LDO_CAP_MPN = 'GRM188R61E475KE11D'
+LDO_CAP_MPN = 'CL10A475KO8NNNC'
 PACK_MPN = '4D02WGJ0101TCE'
-SERVICE_R_MPN = 'RC0402FR-07220RL'
+SERVICE_R_MPN = '0402WGF2200TCE'
 
 # Isolated elements A-D: MCU pad n, connector/ESD pad 9-n. RN1.D is unused.
 PACK_SIGNALS = {
@@ -130,7 +130,7 @@ def product_footprint_id(source):
     return 'ailink:Product_' + source.split(':', 1)[1]
 
 
-# Backside component keepout under U1 QFN48 2x2 non-VIPPO GND via array (vias at +-1.00 mm).
+# Backside component keepout under U1 QFN48 2x2 non-VIPPO GND via array (vias at +-0.725 mm, clear of 9-window F.Paste).
 U1_EP_REAR_KEEPOUT = (MCU_CENTER[0] - 1.55, MCU_CENTER[1] - 1.55,
                       MCU_CENTER[0] + 1.55, MCU_CENTER[1] + 1.55)
 # 24 MHz passive crystal Y1 body keepout on F.Cu (front-mounted at 110.85, 103.85, rot=-90°, 2.5 x 3.2 mm).

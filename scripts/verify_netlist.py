@@ -175,8 +175,7 @@ def main():
         ("D8", STATUS_MPN, STATUS_MPN, "RGB"),
         *((r, TARGET_ESD_MPN, TARGET_ESD_MPN, "TARGET_ESD") for r in ("D2", "D3", "D4", "D5")),
         *((r, PACK_MPN, "100", "PACK") for r in PACK_SIGNALS),
-        *((r, LDO_CAP_MPN, "4.7uF", "C") for r in ("C1", "C2", "C15")),
-        ("C17", "GRM188R60J475KE19D", "4.7uF", "C"),
+        *((r, LDO_CAP_MPN, "4.7uF", "C") for r in ("C1", "C2", "C15", "C17")),
         *((r, LIM_OUT_MPN, "47uF", "C0805") for r in ("C16", "C18")),
         *((r, SERVICE_R_MPN, "220", "R") for r in ("R25", "R26")),
     ]

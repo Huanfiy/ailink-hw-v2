@@ -99,7 +99,8 @@ def check(directory, board_path):
         if any(p.IsOnLayer(layer) for p in fps[ref].Pads() for layer in (pcbnew.F_Paste, pcbnew.B_Paste)):
             raise ValueError(f'{ref}: DNP footprint has a paste aperture')
 
-    # U1 QFN48 exposed pad must have segmented paste windows on F.Paste (non-VIPPO) and zero B.Paste.
+    # U1 QFN48 exposed pad must have segmented paste windows on F.Paste (non-VIPPO),
+    # zero B.Paste, and >= 0.10 mm clearance from every EP via copper pad to every paste window.
     u1 = fps['U1']
     u1_ep_paste = [
         p for p in u1.Pads()
@@ -111,11 +112,26 @@ def check(directory, board_path):
         raise ValueError(f'U1 EP must use segmented F.Paste windowing (>=4 apertures), found {len(u1_ep_paste)}')
     if any(p.IsOnLayer(pcbnew.B_Paste) for p in u1.Pads()):
         raise ValueError('U1 must not have B.Paste apertures')
+    u1_ep_pad = next(p for p in u1.Pads() if p.GetNumber() == '49' and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD)
+    u1_ep_vias = [t for t in board.GetTracks() if isinstance(t, pcbnew.PCB_VIA) and u1_ep_pad.HitTest(t.GetPosition())]
+    for v in u1_ep_vias:
+        vx, vy = pcbnew.ToMM(v.GetPosition().x), pcbnew.ToMM(v.GetPosition().y)
+        vr = pcbnew.ToMM(v.GetWidth(pcbnew.F_Cu)) / 2
+        for pp in u1_ep_paste:
+            px, py = pcbnew.ToMM(pp.GetPosition().x), pcbnew.ToMM(pp.GetPosition().y)
+            hx, hy = pcbnew.ToMM(pp.GetSize().x) / 2, pcbnew.ToMM(pp.GetSize().y) / 2
+            dx, dy = max(0.0, abs(vx - px) - hx), max(0.0, abs(vy - py) - hy)
+            clr = (dx * dx + dy * dy) ** 0.5 - vr
+            if clr < 0.10:
+                raise ValueError(
+                    f'U1 EP via ({vx:.3f}, {vy:.3f}) too close to F.Paste window ({px:.3f}, {py:.3f}): '
+                    f'pad-to-paste clearance {clr:.3f} mm < 0.10 mm'
+                )
 
     print(
         f'PASS: ailink-hv2 {cfg.REVISION}, {len(bom)} BOM references, {len(positions)} placements; '
         'locked MPNs, R36/R37 codes and SGM2593D split EP paste verified; '
-        f'DNP paste clean; U1 EP {len(u1_ep_paste)}-window paste'
+        f'DNP paste clean; U1 EP {len(u1_ep_paste)}-window paste clear of {len(u1_ep_vias)} vias'
     )
 
 
