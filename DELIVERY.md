@@ -9,7 +9,7 @@
 | 布局与布线 | [主 PCB](hardware/ailink-hv2.kicad_pcb) · [布局示意](docs/design/layout-options.svg) |
 | 固件与引脚交接 | [HPM5301IEG1 逐脚分配表](docs/design/hpm5301-pinout.md)（配套固件另开 `ailinkv2` 仓库） |
 
-**当前状态：全部 6 项数字门禁通过（`digital_checks_passed: true`），仅导出评审资料，未生成本版制造包；实物首样测试尚未执行（`production_qualified: false`），首样实测闭环后方可评估量产放行。**
+**当前状态：全部 6 项数字门禁通过（`digital_checks_passed: true`），已生成 [v2.0 首样制造包](outputs/ailink-hv2-fab.zip)；实物首样测试尚未执行（`production_qualified: false`），首样实测闭环后方可评估量产放行。**
 
 **J2 供电**只允许目标取一路。两路 SGM2593D 随板上电，5 V 约 300 mA、3.3 V 约 150 mA。持续输出能力待首样按[单路供电预算](product.md#j2-单路供电预算)验证，3.3 V 支路在高压、高温下须降额。
 
@@ -17,7 +17,7 @@
 
 本次导出匹配当前源文件 SHA-256（完整哈希清单见 `outputs/reports/verification.json`）：
 
-- `hardware/ailink-hv2.kicad_pcb`：`3e08364acfa9300c7d6274ced1800b14db7125e8b96e271d6d3126a632d523d4`
+- `hardware/ailink-hv2.kicad_pcb`：`240fc9bcfa4b90c5554d35c757c278d219f295895ccde13ad19c8cfa471a2752`
 - `hardware/ailink-hv2.kicad_sch`：`f67bfc282cc3fd814be4dfe0fe680880e5d59161d793a20efaaea6855277e12d`
 - `hardware/ailink-hv2-architecture.kicad_sch`：`2a18dc92cdbcc22eda8ab0d614f957df6436eb98f3fde93b4838af7bb45a57bd`
 - `hardware/ailink-hv2.kicad_pro`：`6a8b5bc3368ef29dfc1ae9571d780ed57f4386c0f43a9e2f999da5d5a3c46108`
@@ -28,7 +28,7 @@
 | 原理图 ERC | `erc-report.txt` | **PASS** — `0 Errors, 0 Warnings` |
 | 重填铜 PCB DRC | `drc-report.json` | **PASS** — `0 violations, 0 unconnected_items, 0 schematic_parity` |
 | USB HS 几何 | `si-report.txt` | **PASS** — `D1` 正面内联、`F.Cu` 零换层；`HS/A` 7.867 / 6.222 mm（偏斜 1.645 mm ≤ 2.0）；`HS/B` 5.343 / 5.310 mm（偏斜 0.033 mm ≤ 2.0） |
-| 产品规则检查 | `product-check.txt` | **PASS** — `109 / 109` 通过；32 × 18 mm 四层板、109 颗 0.50/0.30 mm 双面盖油过孔、`L2` 零信号线且 USB 下地完整、`U1` EP 2×2 非 VIPPO + 背面避空、24 MHz 晶振正面零过孔、4/8/16 mil 线宽、电源与地焊盘入口、分支变宽及 IN/OUT/EN 检查通过 |
+| 产品规则检查 | `product-check.txt` | **PASS** — `110 / 110` 通过；背面沉金横标开窗由接地铜完整覆盖且避开过孔，32 × 18 mm 四层板、109 颗 0.50/0.30 mm 双面盖油过孔、`L2` 零信号线且 USB 下地完整、`U1` EP 2×2 非 VIPPO + 背面避空、24 MHz 晶振正面零过孔、4/8/16 mil 线宽、电源与地焊盘入口、分支变宽及 IN/OUT/EN 检查通过 |
 | 装配与锁定料检查 | `assembly-check.txt` | **PASS** — 70 BOM 位号、69 SMT 贴片坐标（正面 21 / 背面 48，`J2` 二次夹板焊）、锁定 MPN 与 R36/R37 阻值、立创编号跨文件核验、DNP 无锡膏、`U1` EP 9 窗正面锡膏与 4 过孔零重叠（≥ 0.10 mm 避让）、`U4/U5` EP 各 2 窗背面锡膏 |
 
 > 说明：`outputs/` 为生成目录不入 Git；运行下方命令可本地复现全部报告、PDF、BOM/POS 与制造包。紧凑布局与布线见 [设计基线 §2.8](docs/design/hv2-design-baseline.md#28-紧凑布局与布线)。
@@ -47,5 +47,5 @@ bash scripts/export_all.sh fabrication  # 仅全部 6 项通过时生成 outputs
 
 数字门禁通过不代表已获量产资格，投板与首样回板须闭环以下事项（详见 [fab-notes.md](docs/design/fab-notes.md) 与 [product.md](product.md#首样物理验证要求不可由数字门禁替代)）：
 
-1. **投板前与板厂确认**：32 × 18 mm 邮票孔/铣槽拼板（禁 V 割，避开 J1/J2/J3/J4）、按实际四层叠层场求解 USB 正面 8 mil / 0.15 mm 间隙的 90 Ω ±10% 阻抗（附 coupon）。
+1. **投板前与板厂确认**：32 × 18 mm 邮票孔/铣槽拼板（禁 V 割，避开 J1/J2/J3/J4）、背面沉金横标的阻焊桥及对位能力、按实际四层叠层场求解 USB 正面 8 mil / 0.15 mm 间隙的 90 Ω ±10% 阻抗（附 coupon）。
 2. **首样实物台架验证**：USB HS/FS 正反插枚举与眼图、双路 10 Mbaud 全双工 UART + CMSIS-DAP 并发压力、`U4` / `U5` 限流拐点/短路自恢复/反灌保护与 [持续输出上限与 `U3` 温升](product.md#电源限流与启动)、24 MHz 晶振起振裕量、16 位 ADC0 实测噪声、`J6` UART0 ISP 与 `J7` JTAG/SPI0 连通性、`J2` 同板厚试片夹板焊接。

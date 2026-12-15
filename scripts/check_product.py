@@ -9,6 +9,7 @@ from product_config import (
     APPROVED_DRILLED_PADS,
     CLOCK_NETS,
     COPPER_CLEARANCE_MM,
+    ENIG_GROUP,
     HEADER_Y,
     J2_PINS,
     J6_PINS,
@@ -36,6 +37,25 @@ FACE = {"F": pcbnew.F_Cu, "B": pcbnew.B_Cu}
 
 def collides(a, b, clearance_mm=0.0):
     return pcbnew.SHAPE.Collide(a, b, pc.mm(clearance_mm))
+
+
+def rear_mark_ok(board, vias):
+    # Mask artwork alone can pass DRC even when the copper beneath it disappears.
+    items = next((g.GetItems() for g in board.Groups() if g.GetName() == ENIG_GROUP), ())
+    windows = pcbnew.SHAPE_POLY_SET()
+    for item in items:
+        if item.GetLayer() == pcbnew.B_Mask:
+            windows.BooleanAdd(item.GetPolyShape())
+    zone = next((z for z in items if isinstance(z, pcbnew.ZONE) and z.GetLayer() == pcbnew.B_Cu), None)
+    if windows.IsEmpty() or not zone or zone.GetNetname() != 'GND':
+        return False
+    fill = zone.GetFilledPolysList(pcbnew.B_Cu)
+    if fill.OutlineCount() != 1 or not any(v.GetNetname() == 'GND' and fill.Contains(v.GetPosition()) for v in vias):
+        return False
+    if any(windows.SquaredDistance(v.GetPosition()) <= (v.GetDrillValue() // 2) ** 2 for v in vias):
+        return False
+    windows.BooleanSubtract(fill)
+    return windows.IsEmpty()
 
 
 def main():
@@ -265,6 +285,7 @@ def main():
 
     power_nets = main_nets | local_nets
     vias = [t for t in tracks if t.GetClass() == "PCB_VIA"]
+    check(rear_mark_ok(board, vias), f'{ENIG_GROUP}: rear ENIG windows on connected GND, clear of via drills')
     pads_by_net = defaultdict(list)
     smd = []
     for pad in board.GetPads():

@@ -6,7 +6,8 @@ netlist-only tools can use it cleanly. Rectangles are (x0, y0, x1, y1) in mm.
 
 PROJECT_NAME = "ailink-hv2"
 REVISION = "v2.0"
-SILK_VERSION = "ailink v2.0"
+SILK_VERSION = f"ailink {REVISION}"
+ENIG_GROUP = f"huan · {SILK_VERSION}"
 COPPER_CLEARANCE_MM = 0.10  # Same-layer, different-net copper; USB diff gap is 0.15 mm.
 
 # 32 x 18 mm, R2 corners, 4-layer, 1.6 mm nominal thickness.

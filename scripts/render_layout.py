@@ -42,7 +42,7 @@ def main():
     element(root, 'desc', id='desc').text = (
         f'同一块 {size} 四层产品板（无 VIPPO、无外置 Flash、无外置 USB PHY）。USB-C 在左，2×6 夹板针在右。'
         '正面为 HPM5301IEG1、正面内联 USB ESD D1、正面零换层 24 MHz 无源晶振 Y1、双 UART 与逐针对齐的四颗通信灯，PWR 与 RGB STATUS 在 USB 两侧。'
-        '背面沿长轴翻面显示 BCT2057 LDO、双路 SGM2593D 限流开关、超薄 DCDC 电感 L1、ESD、ISP/JTAG 触点。'
+        '背面沿长轴翻面显示 USB-C 端沉金横标、BCT2057 LDO、双路 SGM2593D 限流开关、超薄 DCDC 电感 L1、ESD、ISP/JTAG 触点。'
         '长边各四个可选焊接 GPIO 孔，无用户按键。元件中心和焊盘来自 PCB，器件本体为示意。'
     )
     element(root, 'style').text = 'text{font-family:"Noto Sans CJK SC","DejaVu Sans",sans-serif}'
@@ -206,12 +206,15 @@ def main():
             label(root, px, py + 5, 'USB-C', 13, '#344a5a', anchor='middle')
 
         for item in board.GetDrawings():
-            if item.GetClass() != 'PCB_TEXT':
+            if not front and item.GetLayer() == pcbnew.B_Mask and isinstance(item, pcbnew.PCB_SHAPE):
+                strokes = item.GetPolyShape()
+                color, attrs = copper, {'data_mask': 'B.Mask'}
+            elif item.GetClass() == 'PCB_TEXT' and item.GetLayer() == (pcbnew.F_SilkS if front else pcbnew.B_SilkS):
+                strokes = pcbnew.SHAPE_POLY_SET()
+                item.TransformTextToPolySet(strokes, 0, pc.mm(0.005), pcbnew.ERROR_INSIDE)
+                color, attrs = '#e3edf0', {'data_silk': item.GetText()}
+            else:
                 continue
-            if item.GetLayer() != (pcbnew.F_SilkS if front else pcbnew.B_SilkS):
-                continue
-            strokes = pcbnew.SHAPE_POLY_SET()
-            item.TransformTextToPolySet(strokes, 0, pc.mm(0.005), pcbnew.ERROR_INSIDE)
 
             def outline(chain):
                 pts = [chain.CPoint(i) for i in range(chain.PointCount())]
@@ -221,7 +224,7 @@ def main():
                 shape = outline(strokes.Outline(i)) + ''.join(
                     outline(strokes.Hole(i, j)) for j in range(strokes.HoleCount(i))
                 )
-                element(root, 'path', d=shape, fill='#e3edf0', fill_rule='evenodd', data_silk=item.GetText())
+                element(root, 'path', d=shape, fill=color, fill_rule='evenodd', **attrs)
 
         for pin, _net, face, name in J2_PINS:
             if face != side:
