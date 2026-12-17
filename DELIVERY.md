@@ -17,7 +17,7 @@
 
 本次导出匹配当前源文件 SHA-256（完整哈希清单见 `outputs/reports/verification.json`）：
 
-- `hardware/ailink-hv2.kicad_pcb`：`240fc9bcfa4b90c5554d35c757c278d219f295895ccde13ad19c8cfa471a2752`
+- `hardware/ailink-hv2.kicad_pcb`：`eb8567def3fde042e34bc604faab23d874baa61e16f7b15393bdce4dbe99def5`
 - `hardware/ailink-hv2.kicad_sch`：`f67bfc282cc3fd814be4dfe0fe680880e5d59161d793a20efaaea6855277e12d`
 - `hardware/ailink-hv2-architecture.kicad_sch`：`2a18dc92cdbcc22eda8ab0d614f957df6436eb98f3fde93b4838af7bb45a57bd`
 - `hardware/ailink-hv2.kicad_pro`：`6a8b5bc3368ef29dfc1ae9571d780ed57f4386c0f43a9e2f999da5d5a3c46108`

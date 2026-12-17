@@ -104,15 +104,15 @@ def main():
         "1.6 mm nominal board thickness (±0.05 mm)",
     )
 
-    # Silkscreen version check
+    # Silkscreen version check (brand + version lives solely in rear B.Mask opening)
     silks = [
         item.GetText()
         for item in board.GetDrawings()
         if item.GetClass() == "PCB_TEXT" and item.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)
     ]
     check(
-        any(SILK_VERSION in s for s in silks) and not any("v1.0" in s for s in silks),
-        f"Board silkscreen carries '{SILK_VERSION}' (no legacy v1.0)",
+        not any(SILK_VERSION in s or "v1.0" in s or "ailink" in s.lower() for s in silks),
+        f"No duplicate silkscreen version text ('{SILK_VERSION}' lives only in rear opening)",
     )
 
     # Component face checks
