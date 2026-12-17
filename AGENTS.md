@@ -15,12 +15,10 @@
 | 查产品硬件基线与接口 | [product.md](product.md)：外形、接口脚序、限流供电、保护与首样物理验证要求 |
 | 查交付状态与数字门禁 | [DELIVERY.md](DELIVERY.md)：当前 SHA-256、门禁结果、运行命令与实物闭环边界 |
 | 查制板与装配工艺条件 | [fab-notes.md](docs/design/fab-notes.md)：32 × 18 mm 四层板规、去 VIPPO 与装配核对 |
-| 查已冻结的迁移与架构决策 | [hv2-design-baseline.md](docs/design/hv2-design-baseline.md)：主控、工艺、限流、BOM 锁定与脚本边界 |
-| 查完整 48+EP 逐脚表与新增物料 | [hpm5301-pinout.md](docs/design/hpm5301-pinout.md)：硬/固件共用引脚交接表、J6/J7 定义、BOM 增量 |
-| 查项目立项与目标 | [project.md](project.md)：项目背景、核心接口目标与推进顺序 |
+| 查已冻结的布局与架构要点 | [hv2-design-baseline.md](docs/design/hv2-design-baseline.md)：紧凑布局、去 VIPPO 过孔、BOM 锁定与 HPM5301 芯片要点 |
+| 查完整 48+EP 逐脚表与选型 | [hpm5301-pinout.md](docs/design/hpm5301-pinout.md)：硬/固件共用引脚交接表、J6/J7 定义与关键物料 |
 | 原生 KiCad 源文件 | `hardware/`：`.kicad_pro`、两页 `.kicad_sch`、`.kicad_pcb`、`.kicad_dru` 与本地库 `hardware/lib/` |
 | 检查与制造导出门禁 | `scripts/`：`product_config.py`（唯一配置源）、`verify_netlist.py`、`check_product.py`、`si_check.py`、`check_assembly.py`、`pcb_drc.py`、`render_layout.py`、`export_all.sh` |
-| Blender 建景与宣传片 | [拍摄与出片](DELIVERY.md#blender-宣传片) · `scripts/promo.py`、`scripts/studio/`；工程和成片在 `outputs/promo/` |
 | 查文档治理与清理规范 | [docs-rules.md](docs-rules.md)：信息分层、落档门槛与清理准则 |
 
 > 说明：`outputs/` 为检查报告、PDF、BOM/POS 与制造包导出目录，不入 Git。
@@ -45,7 +43,7 @@
    - **目标保护与复位安全**：全部 15 路外部目标脚均须落在复位高阻的普通 GPIO 上；J2.2（5 V）与 J2.6（3.3 V）各经独立限流开关输出，按 [J2 单路供电预算](product.md#j2-单路供电预算) 二选一取电，短路不得拉垮主控供电；
    - **布线美学偏好**：布局布线坚持**简洁、少过孔、对齐、对称**，不靠降低 DRC/间距标准或增加忽略项消除报错。
 4. **源文件与检查同步、按证据交付**。改电路、封装、位置或脚序时，同步 `product_config.py` 与文档；交付结论须引用匹配当前源文件 SHA-256 的报告，并明确区分数字检查通过与实物实测项（含叠层阻抗、双路 10 Mbaud、限流与 LDO 温升）。
-5. **3D 渲染边界**。以 KiCad 标准 STEP / `Alt+3` 为装配依据；Blender 顶标、光效和分层动画不回写硬件源文件，不覆盖已有手调工程。
+5. **3D 装配边界**。以 KiCad 标准 STEP / `Alt+3` 为装配依据。
 
 ## 5. 协作文档
 
