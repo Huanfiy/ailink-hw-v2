@@ -1,0 +1,23 @@
+ailink v2.0 Hardware Design
+Original hardware design: ailink by huan
+Source: https://github.com/Huanfiy/ailink-hw-v2
+Project: https://ailink.huanfly.com
+
+Copyright 2026 huan
+
+This hardware design is made available under the CERN Open Hardware Licence
+Version 2 - Permissive (CERN-OHL-P-2.0); see LICENSE. Covered Source and
+Products are provided "as is", without warranty of any kind (CERN-OHL-P-2.0
+Section 5).
+
+Under CERN-OHL-P-2.0 Section 4, anyone making or conveying Products based on
+this Covered Source must ensure that recipients have access to applicable
+Notices, including this Notice. This Notice imposes no conditions beyond
+CERN-OHL-P-2.0 (such as restrictions on commercial use or mandatory logo
+marking on hardware).
+
+Under CERN-OHL-P-2.0 Section 7.2, this Notice provides factual attribution of
+the original hardware design only. It grants no trademark rights and does not
+imply official production, verification, endorsement, or support by the author.
+Project, brand, compatibility, and official channel information is maintained
+separately from the licence terms at https://ailink.huanfly.com.

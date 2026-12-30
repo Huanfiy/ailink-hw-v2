@@ -11,6 +11,8 @@
 
 本仓库是 **ailink v2.0（HPM5301IEG1）** 的独立开源 KiCad 10 硬件工程。相比第一代 STM32F446 + USB3300 方案（[Huanfiy/ailink-hw-v1](https://github.com/Huanfiy/ailink-hw-v1)），改为先楫 360 MHz RISC-V 单芯片（内置 USB 2.0 HS PHY 与 1 MB Flash），面积缩小约 24%，取消外置 PHY、外部 Flash 与盘中孔（VIPPO）工艺。
 
+[项目官网](https://ailink.huanfly.com) · [配套固件](https://github.com/Huanfiy/ailink-sw-v2) · [署名说明](NOTICE)
+
 ![ailink v2.0 正反面 3D 渲染](docs/images/board-3d.png)
 
 > **当前状态（EVT）**：全部 6 项数字门禁通过（ERC 0 违规、重填铜 DRC 0 违规、USB 几何 / 产品规则 110 项 / 装配检查全过）并可一键导出制造包；**首样板尚未完成实物台架测试，须按[实物验证要求](product.md#首样物理验证要求不可由数字门禁替代)闭环后方可评估量产放行。**
@@ -81,4 +83,6 @@ bash scripts/export_all.sh fabrication  # 仅全部通过时生成 outputs/ailin
 
 ## 开源协议
 
-本仓库硬件设计与配套文档采用 [CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0)](LICENSE) 协议开源。
+本仓库硬件设计与配套文档采用 [CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0)](LICENSE) 协议开源；原始设计归属与分发署名见 [NOTICE](NOTICE)。
+
+品牌使用、第三方兼容表达、验证与官方渠道说明独立于许可条款，统一见项目官网 [ailink.huanfly.com](https://ailink.huanfly.com)。
