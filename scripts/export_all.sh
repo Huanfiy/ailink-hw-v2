@@ -91,11 +91,9 @@ if [[ "$MODE" == fabrication ]]; then
         --generate-map --map-format pdf --generate-report \
         --report-path "$FAB/gerbers/ailink-hv2-drill-report.txt" -o "$FAB/gerbers/" "$PCB"
     cp "$OUT"/ailink-hv2-{bom,positions}.csv "$FAB/assembly/"
-    if [[ -f docs/design/fab-notes.md ]]; then
-        cp docs/design/fab-notes.md "$FAB/FAB-NOTES.md"
-    fi
-    cp "$REPORT/verification.json" "$FAB/"
-    (cd "$FAB" && zip -qr ../ailink-hv2-fab.zip gerbers assembly verification.json $( [[ -f FAB-NOTES.md ]] && echo FAB-NOTES.md ))
+    cp docs/design/fab-notes.md "$FAB/FAB-NOTES.md"
+    cp LICENSE NOTICE "$REPORT/verification.json" "$FAB/"
+    (cd "$FAB" && zip -qr ../ailink-hv2-fab.zip gerbers assembly verification.json FAB-NOTES.md LICENSE NOTICE)
     mv "$TMP/ailink-hv2-fab.zip" "$OUT/"
 fi
 echo "Current review exports written to $OUT/; see docs/design/fab-notes.md for physical qualification."

@@ -41,7 +41,7 @@ bash scripts/export_all.sh review       # 隔离副本重填铜检查；任一�
 bash scripts/export_all.sh fabrication  # 仅全部 6 项通过时生成 outputs/ailink-hv2-fab.zip
 ```
 
-`outputs/` 顶层交付一份两页原理图 `ailink-hv2-schematic.pdf`、一份已装 `ailink-hv2-bom.csv`、一份双面 SMT 坐标 `ailink-hv2-positions.csv`；全部数字检查通过并执行 `fabrication` 时，额外生成 `ailink-hv2-fab.zip`（含 11 层 Gerber、PTH/NPTH 钻孔与钻孔图、BOM/POS、`FAB-NOTES.md` 及 `verification.json`）。
+`outputs/` 顶层交付一份两页原理图 `ailink-hv2-schematic.pdf`、一份已装 `ailink-hv2-bom.csv`、一份双面 SMT 坐标 `ailink-hv2-positions.csv`；全部数字检查通过并执行 `fabrication` 时，额外生成 `ailink-hv2-fab.zip`（含 11 层 Gerber、PTH/NPTH 钻孔与钻孔图、BOM/POS、`FAB-NOTES.md`、`verification.json`、`LICENSE` 和 `NOTICE`）。
 
 ## 实物验证边界与后续阶段
 
