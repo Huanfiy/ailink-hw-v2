@@ -9,7 +9,7 @@
 | 布局与布线 | [主 PCB](hardware/ailink-hv2.kicad_pcb) · [布局示意](docs/design/layout-options.svg) |
 | 固件与引脚交接 | [HPM5301IEG1 逐脚分配表](docs/design/hpm5301-pinout.md) · [配套固件](https://github.com/Huanfiy/ailink-sw-v2) |
 
-**当前状态：全部 6 项数字门禁通过（`digital_checks_passed: true`），已生成 [v2.0 首样制造包](outputs/ailink-hv2-fab.zip)；[样板接口实测](https://github.com/Huanfiy/ailink-sw-v2/blob/main/docs/validation.md)覆盖 USB、双串口、SWD 与 GPIO。电气与制造验证尚未全部闭环，未放行量产（`production_qualified: false`）。**
+**当前状态：全部 6 项数字门禁通过（`digital_checks_passed: true`），已生成 v2.0 首样制造包（`outputs/ailink-hv2-fab.zip`）；[样板接口实测](https://github.com/Huanfiy/ailink-sw-v2/blob/main/docs/validation.md)覆盖 USB、双串口、SWD 与 GPIO。电气与制造验证尚未全部闭环，未放行量产（`production_qualified: false`）。**
 
 **J2 供电**只允许目标取一路。两路 SGM2593D 随板上电，5 V 约 300 mA、3.3 V 约 150 mA。持续输出能力待首样按[单路供电预算](product.md#j2-单路供电预算)验证，3.3 V 支路在高压、高温下须降额。
 
@@ -31,7 +31,7 @@
 | 产品规则检查 | `product-check.txt` | **PASS** — `110 / 110` 通过；背面沉金横标开窗由接地铜完整覆盖且避开过孔，32 × 18 mm 四层板、109 颗 0.50/0.30 mm 双面盖油过孔、`L2` 零信号线且 USB 下地完整、`U1` EP 2×2 非 VIPPO + 背面避空、24 MHz 晶振正面零过孔、4/8/16 mil 线宽、电源与地焊盘入口、分支变宽及 IN/OUT/EN 检查通过 |
 | 装配与锁定料检查 | `assembly-check.txt` | **PASS** — 70 BOM 位号、69 SMT 贴片坐标（正面 21 / 背面 48，`J2` 二次夹板焊）、锁定 MPN 与 R36/R37 阻值、立创编号跨文件核验、DNP 无锡膏、`U1` EP 9 窗正面锡膏与 4 过孔零重叠（≥ 0.10 mm 避让）、`U4/U5` EP 各 2 窗背面锡膏 |
 
-> 说明：`outputs/` 为生成目录不入 Git；运行下方命令可本地复现全部报告、PDF、BOM/POS 与制造包。紧凑布局与布线见 [设计基线 §2.8](docs/design/hv2-design-baseline.md#28-紧凑布局与布线)。
+> 说明：`outputs/` 为生成目录不入 Git；运行下方命令可本地复现全部报告、PDF、BOM/POS 与制造包。紧凑布局与布线见 [设计基线 §2](docs/design/hv2-design-baseline.md#2-紧凑布局与布线策略)。
 
 ## 检查与制造导出命令
 
