@@ -4,7 +4,7 @@
 ![MCU: HPM5301IEG1](https://img.shields.io/badge/MCU-HPM5301IEG1-1d4ed8?style=flat-square)
 ![PCB: 32×18 mm · 4-Layer](https://img.shields.io/badge/PCB-32%C3%9718%20mm%20%C2%B7%204--Layer-0f766e?style=flat-square)
 ![process: 去 VIPPO](https://img.shields.io/badge/process-%E5%8E%BB%20VIPPO-0369a1?style=flat-square)
-![status: EVT · 数字门禁通过](https://img.shields.io/badge/status-EVT%20%C2%B7%20%E9%A6%96%E6%A0%B7%E5%BE%85%E5%AE%9E%E6%B5%8B-b45309?style=flat-square)
+![status: EVT · 样板验证](https://img.shields.io/badge/status-EVT%20%C2%B7%20%E6%A0%B7%E6%9D%BF%E9%AA%8C%E8%AF%81-b45309?style=flat-square)
 [![license: CERN-OHL-P-2.0](https://img.shields.io/badge/license-CERN--OHL--P--2.0-475569?style=flat-square)](LICENSE)
 
 **单芯片 RISC-V 高速 USB 调试工具：双路 10 Mbaud 串口、CMSIS-DAP v2、8 路多功能 GPIO（含 16 位 ADC / SPI / I²C）与双路独立限流供电，32 × 18 mm 去 VIPPO 四层板。**
@@ -15,7 +15,7 @@
 
 ![ailink v2.0 正反面 3D 渲染](docs/images/board-3d.png)
 
-> **当前状态（EVT）**：全部 6 项数字门禁通过（ERC 0 违规、重填铜 DRC 0 违规、USB 几何 / 产品规则 110 项 / 装配检查全过）并可一键导出制造包；**首样板尚未完成实物台架测试，须按[实物验证要求](product.md#首样物理验证要求不可由数字门禁替代)闭环后方可评估量产放行。**
+> **当前状态（EVT）**：6 项数字门禁通过。样板已验证 USB 升级、双路 10 Mbaud 并发、SWD 和 GPIO，见[实板记录与测试条件](https://github.com/Huanfiy/ailink-sw-v2/blob/main/docs/validation.md)。接口功能通过不等于量产放行，供电保护、温升等仍须按[实物验证要求](product.md#首样物理验证要求不可由数字门禁替代)闭环。
 
 ---
 
@@ -85,4 +85,4 @@ bash scripts/export_all.sh fabrication  # 仅全部通过时生成 outputs/ailin
 
 本仓库硬件设计与配套文档采用 [CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0)](LICENSE) 协议开源；原始设计归属与分发署名见 [NOTICE](NOTICE)。
 
-品牌使用、第三方兼容表达、验证与官方渠道说明独立于许可条款，统一见项目官网 [ailink.huanfly.com](https://ailink.huanfly.com)。
+品牌使用、第三方兼容表达、验证与官方渠道说明独立于许可条款，见官网[来源与认证](https://ailink.huanfly.com/brand.html)。

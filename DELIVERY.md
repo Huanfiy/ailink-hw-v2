@@ -7,9 +7,9 @@
 | 产品与装配基线 | [product.md](product.md) · [设计基线](docs/design/hv2-design-baseline.md) · [制造条件](docs/design/fab-notes.md) |
 | 电气设计 | [第 1 页：系统架构](hardware/ailink-hv2-architecture.kicad_sch) · [第 2 页：完整电气原理图](hardware/ailink-hv2.kicad_sch) |
 | 布局与布线 | [主 PCB](hardware/ailink-hv2.kicad_pcb) · [布局示意](docs/design/layout-options.svg) |
-| 固件与引脚交接 | [HPM5301IEG1 逐脚分配表](docs/design/hpm5301-pinout.md)（配套固件另开 `ailinkv2` 仓库） |
+| 固件与引脚交接 | [HPM5301IEG1 逐脚分配表](docs/design/hpm5301-pinout.md) · [配套固件](https://github.com/Huanfiy/ailink-sw-v2) |
 
-**当前状态：全部 6 项数字门禁通过（`digital_checks_passed: true`），已生成 [v2.0 首样制造包](outputs/ailink-hv2-fab.zip)；实物首样测试尚未执行（`production_qualified: false`），首样实测闭环后方可评估量产放行。**
+**当前状态：全部 6 项数字门禁通过（`digital_checks_passed: true`），已生成 [v2.0 首样制造包](outputs/ailink-hv2-fab.zip)；[样板接口实测](https://github.com/Huanfiy/ailink-sw-v2/blob/main/docs/validation.md)覆盖 USB、双串口、SWD 与 GPIO。电气与制造验证尚未全部闭环，未放行量产（`production_qualified: false`）。**
 
 **J2 供电**只允许目标取一路。两路 SGM2593D 随板上电，5 V 约 300 mA、3.3 V 约 150 mA。持续输出能力待首样按[单路供电预算](product.md#j2-单路供电预算)验证，3.3 V 支路在高压、高温下须降额。
 
